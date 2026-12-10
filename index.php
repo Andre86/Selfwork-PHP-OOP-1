@@ -1,57 +1,61 @@
-<?php   
-
-class Company{
-
-public $name;
-public $location;
-public $tot_employees;
-public static $avg_salary = 1500;
-public static $total = 0;
+<?php
 
 
-public function __construct($nome , $sede , $dipendenti){
-$this->name = $nome;
-$this->location = $sede;
-$this->tot_employees = $dipendenti;
+
+// Chiedo scusa all'insegnante, non ho letto correttamente la traccia, direi vada bene, grazie!!!
+
+
+
+class Company {
+    public $name;
+    public $location;
+    public $tot_employees;
+
+    public static $avg_salary = 1500;   
+    public static $total = 0;         
+
+    public function __construct($name, $location, $tot_employees = 0) {
+        $this->name = $name;
+        $this->location = $location;
+        $this->tot_employees = $tot_employees;
+    }
+
+    public function printEmployees() {
+        if ($this->tot_employees > 0) {
+            echo "L'ufficio {$this->name} con sede in {$this->location} ha ben {$this->tot_employees} dipendenti.\n";
+        } else {
+            echo "L'ufficio {$this->name} con sede in {$this->location} non ha dipendenti.\n";
+        }
+    }
+
+    public function calculateAnnualCost($months = 12) {
+        return $this->tot_employees * self::$avg_salary * $months;
+    }
+
+    public function printAnnualCost() {
+        echo "La spesa annuale di {$this->name} è di {$this->calculateAnnualCost()} euro.\n";
+    }
+
+    public function addToTotal() {
+        self::$total += $this->calculateAnnualCost();
+    }
+
+    public static function printTotal() {
+        echo "La spesa totale di tutte le aziende è di " . self::$total . " euro.\n";
+    }
 }
 
-public function checkIfGreater($int1 , $int2){
-if($int1 > $int2){
-return true;
-}
-return false;
-}
-
-public function printCheckEmployees($num = 0){
-if($this->checkIfGreater($this->tot_employees, $num)){
-echo "L'azienda $this->name con sede in $this->location ha ben $this->tot_employees dipendenti. \n";
-}else{
-echo "L'azienda $this->name con sede in $this->location non ha abbastanza dipendenti. \n";
-}
-
-}
-public function calculateAnnualCost($int){
-return $this->tot_employees * (self::$avg_salary * $int);
-}
-public function printCalculateAnnualCost($month = 12){
-echo "-----$this->name-----\n";
-echo "Il costo annuale dell'ufficio $this->name è di " .$this->calculateAnnualCost($month) . " euro \n";
+$companies = [
+    new Company('Aulab', 'Italia', 50),
+    new Company('Sony', 'Giappone', 21),
+    new Company('Google', 'USA', 100),
+    new Company('SAP', 'Germania', 30),
+    new Company('Nokia', 'Finlandia'),  
+];
+foreach ($companies as $company) {
+    $company->printEmployees();
+    $company->printAnnualCost();
+    $company->addToTotal();
 }
 
-public function calculateProgressiveCost($month = 12){
-    return self::$total += $this->calculateAnnualCost($month);
-}
-public static function printCalculatedFinalTotal(){
-    echo "La holding ha una previsione di spesa pari a: " . self::$total . " \n";
-}
-
-}
-
-$company1 = new Company('Aulab' , 'Italia' , '50');
-$company1->printCheckEmployees();
-$company2->printCheckEmployees();
-$company2 = new Company('Sony' , 'Giappone' , '21');
-$company2->calculateProgressiveCost();
-$company1->calculateProgressiveCost();
-Company::printCalculatedFinalTotal();
-?>
+Company::printTotal();
